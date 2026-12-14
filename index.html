@@ -6,6 +6,14 @@
     <title>Salomo Immanuel | Portfolio</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Palette: solid cobalt blue as the main color, tangerine as the accent (no blue-purple gradients)
+        const cobalt = { 50:'#eef3fe', 100:'#dce6fd', 200:'#bccefb', 300:'#8eabf7', 400:'#5a82f0', 500:'#3461e6', 600:'#1f4bd6', 700:'#1a3db0', 800:'#1a348c', 900:'#1b2f6e' };
+        const tangerine = { 50:'#fff5ed', 100:'#ffe7d4', 200:'#ffcba6', 300:'#ffa66d', 400:'#ff8a3d', 500:'#f2691e', 600:'#d9560f', 700:'#b4440d', 800:'#8f3812', 900:'#742f12' };
+        tailwind.config = { theme: { extend: { colors: {
+            blue: cobalt, green: cobalt, purple: tangerine, orange: tangerine, pink: tangerine,
+        } } } };
+    </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
         
@@ -14,7 +22,7 @@
         }
         
         .gradient-bg {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #1f4bd6;
         }
         
         
@@ -28,13 +36,14 @@
         }
         
         .skill-tag {
-            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            background: #1f4bd6;
             transition: all 0.3s ease;
         }
         
         .skill-tag:hover {
             transform: scale(1.05);
-            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            background: #f2691e;
+            box-shadow: 0 10px 25px rgba(242, 105, 30, 0.3);
         }
         
         .floating-animation {
@@ -49,24 +58,25 @@
         .parallax-bg {
             background: 
                 /* Subtle grid pattern */
-                linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(31, 75, 214, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(31, 75, 214, 0.03) 1px, transparent 1px),
                 /* Diagonal lines */
-                linear-gradient(45deg, rgba(59, 130, 246, 0.02) 25%, transparent 25%),
-                linear-gradient(-45deg, rgba(59, 130, 246, 0.02) 25%, transparent 25%),
+                linear-gradient(45deg, rgba(31, 75, 214, 0.02) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(31, 75, 214, 0.02) 25%, transparent 25%),
                 /* Radial gradients for depth */
-                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(147, 197, 253, 0.06) 0%, transparent 50%),
-                radial-gradient(circle at 40% 80%, rgba(96, 165, 250, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 20% 50%, rgba(31, 75, 214, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(31, 75, 214, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(242, 105, 30, 0.035) 0%, transparent 50%),
                 /* Base color */
-                #fafafa;
+                #fbfaf7;
             background-size: 40px 40px, 40px 40px, 80px 80px, 80px 80px, 800px 800px, 600px 600px, 700px 700px, 100% 100%;
         }
         
         .section-divider {
-            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
-            height: 2px;
-            width: 100px;
+            background: #f2691e;
+            height: 4px;
+            width: 56px;
+            border-radius: 4px;
             margin: 0 auto;
         }
         
@@ -93,8 +103,8 @@
                 45deg,
                 transparent,
                 transparent 100px,
-                rgba(59, 130, 246, 0.01) 100px,
-                rgba(59, 130, 246, 0.01) 101px
+                rgba(31, 75, 214, 0.01) 100px,
+                rgba(31, 75, 214, 0.01) 101px
             );
             animation: move-lines 20s linear infinite;
         }
@@ -104,6 +114,14 @@
             100% { transform: translateX(50px); }
         }
     </style>
+    <link rel="stylesheet" href="static/motion.css">
+    <script>
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('motion-intro');
+            // safety net: never leave the hero hidden if the motion script fails to load
+            setTimeout(() => document.documentElement.classList.add('motion-ready'), 2500);
+        }
+    </script>
 </head>
 <body class="bg-gray-50 parallax-bg relative">
     <!-- Animated background lines -->
@@ -113,16 +131,16 @@
         <div class="max-w-6xl mx-auto px-4 py-4">
             <div class="flex justify-between items-center">
                 <div class="relative">
-                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
+                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
                         <span class="text-white font-bold text-lg">SI</span>
                     </div>
-                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full blur opacity-20 -z-10"></div>
                 </div>
                 <div class="hidden md:flex space-x-8">
                     <a href="#home" class="text-gray-700 hover:text-blue-600 transition">Home</a>
                     <a href="#about" class="text-gray-700 hover:text-blue-600 transition">About</a>
                     <a href="#skills" class="text-gray-700 hover:text-blue-600 transition">Skills</a>
                     <a href="#experience" class="text-gray-700 hover:text-blue-600 transition">Experience</a>
+                    <a href="#projects" class="text-gray-700 hover:text-blue-600 transition">Projects</a>
                     <a href="#contact" class="text-gray-700 hover:text-blue-600 transition">Contact</a>
                 </div>
             </div>
@@ -137,21 +155,21 @@
                     <i class="fas fa-wave-square"></i>
                     <span>Hello, I'm</span>
                 </div>
-                
-                <h1 class="text-6xl lg:text-7xl font-black bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text text-transparent leading-tight">
-                    Salomo<br>Immanuel
+
+                <h1 class="text-6xl lg:text-7xl font-black text-gray-900 leading-tight">
+                    Salomo<br>Immanuel.
                 </h1>
-                
+
                 <div class="space-y-2">
-                    <p class="text-2xl text-blue-500 font-semibold">Undergraduate Student</p>
+                    <p class="text-2xl text-blue-500 font-semibold">Information Systems Student &middot; Business Process &amp; Data</p>
                     <p class="text-gray-600 text-lg max-w-2xl leading-relaxed">
-                        Information Systems student at University of Indonesia, passionate about technology and innovation. 
-                        I excel in bridging technical solutions with business needs through strategic thinking and collaborative leadership.
+                        Information Systems student at the University of Indonesia, currently a Business Process Mapping Intern at Paragon Technology and Innovation.
+                        I map how organizations work, define the requirements and controls that make processes reliable, and turn data into reporting people can trust.
                     </p>
                 </div>
-                
+
                 <div class="flex flex-wrap gap-4 pt-4">
-                    <a href="#contact" class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 flex items-center gap-2">
+                    <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 flex items-center gap-2">
                         <i class="fas fa-paper-plane"></i>
                         Get in Touch
                     </a>
@@ -161,16 +179,32 @@
                     </a>
                 </div>
             </div>
-            
+
             <div class="flex-1 flex justify-center">
                 <div class="relative floating-animation">
-                    <div class="absolute -inset-4 bg-gradient-to-r from-blue-400 to-purple-400 rounded-3xl blur opacity-30"></div>
-                    <div class="relative bg-gradient-to-br from-blue-400 via-blue-300 to-blue-200 p-2 rounded-3xl shadow-2xl">
+                    <div class="absolute inset-0 translate-x-5 translate-y-5 bg-purple-400 rounded-3xl"></div>
+                    <div class="relative bg-blue-600 p-2 rounded-3xl shadow-xl">
                         <img src="static/Profile.jpg" alt="Salomo Immanuel Profile" class="w-80 h-80 rounded-2xl object-cover" />
                     </div>
                 </div>
             </div>
-        </section> 
+        </section>
+
+        <!-- Marquee -->
+        <div class="marquee-wrap">
+        <div class="marquee" aria-label="Business Process, Data and Reporting, Power BI, Requirements, SQL, Stakeholders">
+            <div class="marquee-track">
+                <div class="marquee-item">
+                    <span>Business Process</span><span class="star">✦</span>
+                    <span class="outline">Data &amp; Reporting</span><span class="star">✦</span>
+                    <span>Power BI</span><span class="star">✦</span>
+                    <span class="outline">Requirements</span><span class="star">✦</span>
+                    <span>SQL</span><span class="star">✦</span>
+                    <span class="outline">Stakeholders</span><span class="star">✦</span>
+                </div>
+            </div>
+        </div>
+        </div>
 
         <!-- About Section -->
         <section id="about" class="mb-32">
@@ -178,35 +212,35 @@
                 <h2 class="text-4xl font-bold text-gray-800 mb-4">About Me</h2>
                 <div class="section-divider mb-8"></div>
                 <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                    A highly motivated technology enthusiast with a passion for creating innovative solutions. 
-                    I thrive in collaborative environments and enjoy tackling complex challenges with creative approaches.
-                    I am from the Faculty of Computer Science, majoring in Information Systems, class of 2023. I graduated from high school with excellent grades and was highly active in various activities. I chose the Faculty of Computer Science because I have always had a keen interest in computer technology and wish to develop both software and hardware technologies.
+                    I study Information Systems at the Faculty of Computer Science, University of Indonesia (class of 2023, GPA 3.63/4.00).
+                    Through internships at Paragon, Andritz, and Astra, I have worked where business and technology meet: mapping end-to-end processes,
+                    writing business and compliance requirements, building low-code workflows, cleaning up data for Power BI reporting, and testing software before it ships.
                 </p>
             </div>
-            
+
             <div class="grid md:grid-cols-3 gap-8">
                 <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-blue-50">
                     <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
-                        <i class="fas fa-lightbulb text-2xl text-blue-600"></i>
+                        <i class="fas fa-sitemap text-2xl text-blue-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-800 mb-4">Innovation Focused</h3>
-                    <p class="text-gray-600">Always seeking creative solutions to complex problems with cutting-edge technology.</p>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Process &amp; Requirements</h3>
+                    <p class="text-gray-600">Mapping current-state processes, spotting risks and bottlenecks, and designing future states with the right approvals and governance built in.</p>
                 </div>
-                
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-blue-50">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Data &amp; Reporting</h3>
+                    <p class="text-gray-600">Tracing data anomalies with SQL, structuring data models, and making Power BI reporting accurate and reliable.</p>
+                </div>
+
                 <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-blue-50">
                     <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
                         <i class="fas fa-users text-2xl text-blue-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-800 mb-4">Team Player</h3>
-                    <p class="text-gray-600">Experienced in leading and collaborating with diverse teams to achieve common goals.</p>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-blue-50">
-                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
-                        <i class="fas fa-rocket text-2xl text-blue-600"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-800 mb-4">Growth Mindset</h3>
-                    <p class="text-gray-600">Continuously learning and adapting to new technologies and methodologies.</p>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Stakeholder Work</h3>
+                    <p class="text-gray-600">Validating solutions with Finance, Commercial, Legal, and IT teams, and turning their needs into designs and prototypes.</p>
                 </div>
             </div>
         </section>
@@ -214,34 +248,62 @@
         <!-- Skills Section -->
         <section id="skills" class="mb-32">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Skills & Expertise</h2>
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Skills &amp; Expertise</h2>
                 <div class="section-divider mb-8"></div>
             </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <h3 class="text-lg font-bold text-gray-700 mb-4">Core Competencies</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                 <div class="skill-tag text-white px-6 py-4 rounded-xl text-center font-semibold flex items-center justify-center gap-3">
-                    <i class="fas fa-code"></i>
-                    <span>HTML/CSS Development</span>
+                    <i class="fas fa-scale-balanced"></i>
+                    <span>Governance &amp; Compliance Requirements</span>
                 </div>
                 <div class="skill-tag text-white px-6 py-4 rounded-xl text-center font-semibold flex items-center justify-center gap-3">
-                    <i class="fas fa-paint-brush"></i>
-                    <span>UI/UX Design</span>
+                    <i class="fas fa-diagram-project"></i>
+                    <span>Process &amp; Risk Analysis</span>
                 </div>
                 <div class="skill-tag text-white px-6 py-4 rounded-xl text-center font-semibold flex items-center justify-center gap-3">
-                    <i class="fas fa-comments"></i>
-                    <span>Communication</span>
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Data Analysis &amp; Reporting</span>
                 </div>
                 <div class="skill-tag text-white px-6 py-4 rounded-xl text-center font-semibold flex items-center justify-center gap-3">
-                    <i class="fas fa-presentation"></i>
-                    <span>Public Speaking</span>
+                    <i class="fas fa-magnifying-glass"></i>
+                    <span>Research &amp; Synthesis</span>
                 </div>
                 <div class="skill-tag text-white px-6 py-4 rounded-xl text-center font-semibold flex items-center justify-center gap-3">
-                    <i class="fas fa-tasks"></i>
-                    <span>Project Management</span>
+                    <i class="fas fa-handshake"></i>
+                    <span>Stakeholder Management</span>
                 </div>
                 <div class="skill-tag text-white px-6 py-4 rounded-xl text-center font-semibold flex items-center justify-center gap-3">
-                    <i class="fas fa-calendar-alt"></i>
-                    <span>Event Planning</span>
+                    <i class="fas fa-language"></i>
+                    <span>Indonesian (native) &middot; English (advanced)</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-lg border border-blue-50">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-3"><i class="fas fa-toolbox text-blue-600"></i>Tools &amp; Technologies</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">Microsoft Excel</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">PowerPoint</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">Power BI</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">Power Apps</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">Power Automate</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">SQL</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">Python</span>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-lg border border-blue-50">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-3"><i class="fas fa-code text-purple-600"></i>Frameworks &amp; Libraries</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">Spring Boot</span>
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">Vue.js</span>
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">Next.js</span>
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">Tailwind</span>
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">Django</span>
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">Node.js</span>
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">Flutter</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -252,110 +314,133 @@
                 <h2 class="text-4xl font-bold text-gray-800 mb-4">Experience</h2>
                 <div class="section-divider mb-8"></div>
             </div>
-            
+
             <div class="space-y-8">
                 <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border-l-4 border-blue-500">
-                    <div class="flex flex-col md:flex-row justify-between items-start mb-4">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-4 gap-2">
                         <div>
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">Teaching Assistant</h3>
-                            <p class="text-blue-600 font-medium mb-2">Faculty of Computer Science, University of Indonesia</p>
-                            <p class="text-gray-600 text-sm">Principles of Information System</p>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Business Process Mapping Intern</h3>
+                            <p class="text-blue-600 font-medium">Paragon Technology and Innovation</p>
                         </div>
-                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">2025 - Present</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">Sept 2026 - Present</span>
                     </div>
                     <ul class="text-gray-700 space-y-2">
                         <li class="flex items-start gap-3">
                             <i class="fas fa-check-circle text-blue-500 mt-1"></i>
-                            <span>Design assessment questions and evaluation rubrics to assess student performance</span>
+                            <span>Mapped and analyzed end-to-end business processes across Finance, IT, and Marketing, identifying process risks, bottlenecks, and redundancies and proposing improved future-state designs.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <i class="fas fa-check-circle text-blue-500 mt-1"></i>
-                            <span>Provide assistance and mentorship to students</span>
+                            <span>Defined business, legal, and compliance requirements for Paragon's partner program system, where the commercial team runs incentive programs for trade partners and processes their reimbursements and rebates. Built approval controls and governance checks into the process design and product requirements.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-blue-500 mt-1"></i>
+                            <span>Developed and tested prototypes of proposed solutions, defining the data requirements for incentive and rebate reporting and validating process fit with cross-functional stakeholders.</span>
                         </li>
                     </ul>
                 </div>
 
                 <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border-l-4 border-purple-500">
-                    <div class="flex flex-col md:flex-row justify-between items-start mb-4">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-4 gap-2">
                         <div>
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">AIESEC in UI</h3>
-                            <p class="text-purple-600 font-medium mb-2">External Relationship Intern</p>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">IT Digital and Data Intern</h3>
+                            <p class="text-purple-600 font-medium">Andritz Indonesia</p>
                         </div>
-                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">2024 - 2025</span>
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">Feb 2026 - July 2026</span>
                     </div>
-                    <ul class="text-gray-700 space-y-2 mb-6">
+                    <ul class="text-gray-700 space-y-2">
                         <li class="flex items-start gap-3">
                             <i class="fas fa-check-circle text-purple-500 mt-1"></i>
-                            <span>Conduct market research with local communities and develop pitch decks</span>
+                            <span>Developed a Shipment Management System and automated Visa workflows using Power Apps and Power Automate.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <i class="fas fa-check-circle text-purple-500 mt-1"></i>
-                            <span>Deliver pitches, manage legal documentation and maintain stakeholder relationships</span>
+                            <span>Integrated and structured multiple PO/WBS data sources into a unified data model with Role-Based Access Control.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <i class="fas fa-check-circle text-purple-500 mt-1"></i>
-                            <span>Plan and execute alumni gathering events</span>
+                            <span>Improved the accuracy and reliability of Power BI reporting by tracing and resolving data anomalies across source tables with SQL, and performed descriptive analysis on sales data.</span>
                         </li>
                     </ul>
-                    
-                    <div class="border-t pt-4">
-                        <p class="flex justify-between items-center text-purple-600 font-medium mb-2">
-                            <span>Organizing Committee of Competition Lead Series</span>
-                            <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">2025 - Present</span>
-                          </p>
-                            <ul class="text-gray-700 space-y-2 mt-3">
-                            <li class="flex items-start gap-3">
-                                <i class="fas fa-star text-purple-500 mt-1"></i>
-                                <span>Led end-to-end execution of LeadSeries' case competition</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i class="fas fa-star text-purple-500 mt-1"></i>
-                                <span>Developed competition frameworks, themes, and judging criteria</span>
-                            </li>
-                        </ul>
-                    </div>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border-l-4 border-green-500">
-                        <div class="flex justify-between items-start mb-4">
-                            <div>
-                                <h3 class="text-lg font-bold text-gray-800 mb-2">PIC of HR Partnership</h3>
-                                <p class="text-green-600 font-medium">Compfest</p>
-                            </div>
-                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium">2024-2025</span>
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border-l-4 border-green-500">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-4 gap-2">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">IT Project Intern</h3>
+                            <p class="text-green-600 font-medium">Astra International</p>
                         </div>
-                        <ul class="text-gray-700 space-y-2">
-                            <li class="flex items-start gap-3">
-                                <i class="fas fa-check-circle text-green-500 mt-1 text-sm"></i>
-                                <span class="text-sm">Maintain partnership execution</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i class="fas fa-check-circle text-green-500 mt-1 text-sm"></i>
-                                <span class="text-sm">Plan recruitment processes</span>
-                            </li>
-                        </ul>
+                        <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">Jun 2025 - Aug 2025</span>
                     </div>
+                    <ul class="text-gray-700 space-y-2">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span>Built an internal accounting chatbot alongside a team of 6 developers to streamline corporate financial workflows.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span>Led the software testing phase, creating 6,700+ test cases in Python and Java to find and resolve bugs before deployment.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span>Structured datasets for 280+ COA accounts and built automation tools that reduced manual testing time by ~1400%.</span>
+                        </li>
+                    </ul>
+                </div>
 
-                    <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border-l-4 border-orange-500">
-                        <div class="flex justify-between items-start mb-4">
-                            <div>
-                                <h3 class="text-lg font-bold text-gray-800 mb-2">Academician & Lecturer</h3>
-                                <p class="text-orange-600 font-medium">BETIS Fasilkom UI</p>
-                            </div>
-                            <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-medium">2024-2025</span>
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border-l-4 border-orange-500">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-4 gap-2">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Teaching Assistant</h3>
+                            <p class="text-orange-600 font-medium">Faculty of Computer Science, University of Indonesia</p>
                         </div>
-                        <ul class="text-gray-700 space-y-2">
-                            <li class="flex items-start gap-3">
-                                <i class="fas fa-check-circle text-orange-500 mt-1 text-sm"></i>
-                                <span class="text-sm">Teaching General Reasoning Skills</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i class="fas fa-check-circle text-orange-500 mt-1 text-sm"></i>
-                                <span class="text-sm">Student mentorship & guidance</span>
-                            </li>
-                        </ul>
+                        <span class="bg-orange-100 text-orange-800 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">Jan 2025 - Jan 2026</span>
                     </div>
+                    <ul class="text-gray-700 space-y-2">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-orange-500 mt-1"></i>
+                            <span><strong>Principles of Information System:</strong> Evaluated student proficiency in enterprise systems (ERP, SCM, CRM) and the application of Agile/Scrum frameworks on business case studies.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-orange-500 mt-1"></i>
+                            <span><strong>Introduction to Operating System:</strong> Guided hands-on lab sessions covering Linux/Unix shell scripting, process scheduling, and system architectures.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Organizations -->
+            <h3 class="text-2xl font-bold text-gray-800 mt-16 mb-6">Organizations &amp; Leadership</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="flex justify-between items-start mb-3 gap-2">
+                        <div>
+                            <h4 class="font-bold text-gray-800">External Relationship Intern</h4>
+                            <p class="text-blue-600 text-sm font-medium">AIESEC in UI</p>
+                        </div>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap">2024 - 2025</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">Market research, pitching, and stakeholder relations; organizing committee of the Lead Series case competition.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="flex justify-between items-start mb-3 gap-2">
+                        <div>
+                            <h4 class="font-bold text-gray-800">PIC of HR Partnership</h4>
+                            <p class="text-blue-600 text-sm font-medium">Compfest</p>
+                        </div>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap">2024 - 2025</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">Maintained partnership execution and planned recruitment processes.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="flex justify-between items-start mb-3 gap-2">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Academician &amp; Lecturer</h4>
+                            <p class="text-blue-600 text-sm font-medium">BETIS Fasilkom UI</p>
+                        </div>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap">2024 - 2025</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">Taught general reasoning skills and mentored students.</p>
                 </div>
             </div>
         </section>
@@ -366,84 +451,108 @@
                 <h2 class="text-4xl font-bold text-gray-800 mb-4">Education</h2>
                 <div class="section-divider mb-8"></div>
             </div>
-            
+
             <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 border border-blue-200 card-hover">
+                <div class="bg-blue-50 rounded-2xl p-8 border border-blue-200 card-hover">
                     <div class="flex items-center gap-4 mb-4">
                         <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
                             <i class="fas fa-graduation-cap text-white"></i>
                         </div>
                         <div>
-                            <h3 class="text-lg font-bold text-gray-800">Bachelor's Degree</h3>
-                            <p class="text-blue-600 font-medium">Information Systems</p>
+                            <h3 class="text-lg font-bold text-gray-800">BS in Information Systems</h3>
+                            <p class="text-blue-600 font-medium">GPA 3.63 / 4.00</p>
                         </div>
                     </div>
                     <p class="text-gray-700 mb-2">University of Indonesia</p>
-                    <span class="text-gray-500 text-sm">2023 - Present</span>
+                    <span class="text-gray-500 text-sm">Aug 2023 - Aug 2027 (expected)</span>
                 </div>
-                
-                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 border border-purple-200 card-hover">
+
+                <div class="bg-purple-50 rounded-2xl p-8 border border-purple-200 card-hover">
                     <div class="flex items-center gap-4 mb-4">
                         <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
-                            <i class="fas fa-school text-white"></i>
+                            <i class="fas fa-trophy text-white"></i>
                         </div>
                         <div>
-                            <h3 class="text-lg font-bold text-gray-800">High School Diploma</h3>
-                            <p class="text-purple-600 font-medium">Excellent Grades</p>
+                            <h3 class="text-lg font-bold text-gray-800">Honors &amp; Awards</h3>
+                            <p class="text-purple-600 font-medium">Business Case Competition</p>
                         </div>
                     </div>
-                    <p class="text-gray-700 mb-2">SMAK Abdi Siswa, Bintaro</p>
-                    <span class="text-gray-500 text-sm">2020 - 2023</span>
+                    <p class="text-gray-700 mb-2">Finalist, SMBC Business Case Competition</p>
+                    <span class="text-gray-500 text-sm">2025</span>
                 </div>
             </div>
         </section>
 
         <!-- My Projects Section -->
-<section id="projects" class="mb-32">
-    <div class="text-center mb-16">
-      <h2 class="text-4xl font-bold text-gray-800 mb-4">My Projects</h2>
-      <div class="section-divider mb-8"></div>
-      <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-        Here are some of the projects I've worked on — click to explore them!
-      </p>
-    </div>
-  
-    <div class="grid md:grid-cols-2 gap-8">
-      <a href="https://jakarta-wardrobe-dun.vercel.app/" target="_blank" rel="noopener" class="block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition card-hover" title="Visit Jakarta Wardrobe">
-        <img src="static/Jawaapp.jpg" alt="Jakarta Wardrobe" class="w-full h-48 object-cover">
-        <div class="p-4">
-          <h3 class="font-bold text-lg text-gray-800">Jakarta Wardrobe</h3>
-          <p class="text-gray-600 text-sm">Fashion e-commerce platform</p>
-        </div>
-      </a>
-  
-      <a href="https://pet-clinic-kelompok-e7.up.railway.app/login/" target="_blank" rel="noopener" class="block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition card-hover" title="Visit Pet Clinic">
-        <img src="static/Petclinic.jpg" alt="Pet Clinic" class="w-full h-48 object-cover">
-        <div class="p-4">
-          <h3 class="font-bold text-lg text-gray-800">Pet Clinic</h3>
-          <p class="text-gray-600 text-sm">Veterinary management system</p>
-        </div>
-      </a>
-  
-      <a href="https://kelompok-34-ev-charge-track-n-finder.pkpl.cs.ui.ac.id/" target="_blank" rel="noopener" class="block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition card-hover" title="Visit EV Charge Track & Finder">
-        <img src="static/Evcharge.jpg" alt="EV Charge Track & Finder" class="w-full h-48 object-cover">
-        <div class="p-4">
-          <h3 class="font-bold text-lg text-gray-800">EV Charge Track & Finder</h3>
-          <p class="text-gray-600 text-sm">Electric vehicle station tracker</p>
-        </div>
-      </a>
-  
-      <a href="https://www.figma.com/proto/qxO0TEA1WGhUbDq1nJ1q1Z/SISTER-T4?node-id=608-11808&t=U7l6MQbMvt6ztNCB-1&starting-point-node-id=591%3A12313" target="_blank" rel="noopener" class="block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition card-hover" title="Visit Caloread Prototype">
-        <img src="static/Caloread.jpg" alt="Caloread Prototype" class="w-full h-48 object-cover">
-        <div class="p-4">
-          <h3 class="font-bold text-lg text-gray-800">Caloread Prototype</h3>
-          <p class="text-gray-600 text-sm">Nutrition recommendation system (UI/UX)</p>
-        </div>
-      </a>
-    </div>
-  </section>
-  
+        <section id="projects" class="mb-32">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">My Projects</h2>
+                <div class="section-divider mb-8"></div>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Research and analysis work, plus apps I've built. Click an app to explore it!
+                </p>
+            </div>
 
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border-t-4 border-blue-500">
+                    <div class="flex justify-between items-start mb-4 gap-2">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-hashtag text-xl text-blue-600"></i>
+                        </div>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">Dec 2026</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-1">#KaburAjaDulu Discourse Analysis</h3>
+                    <p class="text-blue-600 text-sm font-medium mb-3">Social Media Analytics &middot; Universitas Indonesia</p>
+                    <p class="text-gray-600 text-sm">Collected and analyzed 1,491 X posts for content themes, sentiment, and engagement, finding that the top 1% of posts drove 60.6% of likes and 80.5% of reposts. Benchmarked sentiment analysis methods against 284 human-labeled posts and presented findings and recommendations in a structured report.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border-t-4 border-purple-500">
+                    <div class="flex justify-between items-start mb-4 gap-2">
+                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-shield-halved text-xl text-purple-600"></i>
+                        </div>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-medium">Nov 2026</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-1">ScamShield: Scam Call Detection Proposal</h3>
+                    <p class="text-purple-600 text-sm font-medium mb-3">Technology &amp; Society Study &middot; Universitas Indonesia</p>
+                    <p class="text-gray-600 text-sm">Analyzed the social impacts of m-Banking in Indonesia, including digital fraud risks for consumers. Proposed ScamShield, a SIM- and telecom-integrated system that detects scam calls before they reach m-Banking users, covering problem analysis, solution design, and consumer-protection impact.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <a href="https://jakarta-wardrobe-dun.vercel.app/" target="_blank" rel="noopener" class="block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition card-hover" title="Visit Jakarta Wardrobe">
+                    <img src="static/Jawaapp.jpg" alt="Jakarta Wardrobe" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-gray-800">Jakarta Wardrobe</h3>
+                        <p class="text-gray-600 text-sm">Fashion e-commerce platform</p>
+                    </div>
+                </a>
+
+                <a href="https://pet-clinic-kelompok-e7.up.railway.app/login/" target="_blank" rel="noopener" class="block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition card-hover" title="Visit Pet Clinic">
+                    <img src="static/Petclinic.jpg" alt="Pet Clinic" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-gray-800">Pet Clinic</h3>
+                        <p class="text-gray-600 text-sm">Veterinary management system</p>
+                    </div>
+                </a>
+
+                <a href="https://kelompok-34-ev-charge-track-n-finder.pkpl.cs.ui.ac.id/" target="_blank" rel="noopener" class="block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition card-hover" title="Visit EV Charge Track & Finder">
+                    <img src="static/Evcharge.jpg" alt="EV Charge Track & Finder" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-gray-800">EV Charge Track &amp; Finder</h3>
+                        <p class="text-gray-600 text-sm">Electric vehicle station tracker</p>
+                    </div>
+                </a>
+
+                <a href="https://www.figma.com/proto/qxO0TEA1WGhUbDq1nJ1q1Z/SISTER-T4?node-id=608-11808&t=U7l6MQbMvt6ztNCB-1&starting-point-node-id=591%3A12313" target="_blank" rel="noopener" class="block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition card-hover" title="Visit Caloread Prototype">
+                    <img src="static/Caloread.jpg" alt="Caloread Prototype" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-gray-800">Caloread Prototype</h3>
+                        <p class="text-gray-600 text-sm">Nutrition recommendation system (UI/UX)</p>
+                    </div>
+                </a>
+            </div>
+        </section>
 
         <!-- Contact Section -->
         <section id="contact" class="mb-20">
@@ -452,30 +561,40 @@
                 <div class="section-divider mb-8"></div>
                 <p class="text-xl text-gray-600">Ready to collaborate? Let's create something amazing together!</p>
             </div>
-            
+
             <div class="grid lg:grid-cols-2 gap-12">
                 <div class="space-y-8">
                     <div class="flex items-center gap-6 p-6 bg-white rounded-2xl shadow-lg card-hover">
-                        <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
+                        <div class="w-16 h-16 shrink-0 bg-blue-100 rounded-2xl flex items-center justify-center">
                             <i class="fas fa-envelope text-2xl text-blue-600"></i>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <h3 class="text-lg font-bold text-gray-800">Email</h3>
-                            <p class="text-gray-600">Salomo.i.p.manullang@gmail.com</p>
+                            <a href="mailto:salomo.i.p.manullang@gmail.com" class="text-gray-600 hover:text-blue-600 break-all">salomo.i.p.manullang@gmail.com</a>
                         </div>
                     </div>
-                    
+
                     <div class="flex items-center gap-6 p-6 bg-white rounded-2xl shadow-lg card-hover">
-                        <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
+                        <div class="w-16 h-16 shrink-0 bg-blue-100 rounded-2xl flex items-center justify-center">
+                            <i class="fab fa-linkedin-in text-2xl text-blue-600"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-lg font-bold text-gray-800">LinkedIn</h3>
+                            <a href="https://www.linkedin.com/in/salomo-imanuel-putra" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-blue-600 break-all">linkedin.com/in/salomo-imanuel-putra</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-6 p-6 bg-white rounded-2xl shadow-lg card-hover">
+                        <div class="w-16 h-16 shrink-0 bg-blue-100 rounded-2xl flex items-center justify-center">
                             <i class="fas fa-map-marker-alt text-2xl text-blue-600"></i>
                         </div>
                         <div>
                             <h3 class="text-lg font-bold text-gray-800">Location</h3>
-                            <p class="text-gray-600">Tangerang, Banten</p>
+                            <p class="text-gray-600">Depok, West Java</p>
                         </div>
                     </div>
                 </div>
-                
+
                 <form class="bg-white rounded-2xl shadow-xl p-8 space-y-6">
                     <div>
                         <label class="block text-gray-700 font-semibold mb-2">Name</label>
@@ -489,7 +608,7 @@
                         <label class="block text-gray-700 font-semibold mb-2">Message</label>
                         <textarea class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition" rows="5" placeholder="Your message..."></textarea>
                     </div>
-                    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:scale-105 flex items-center justify-center gap-2">
                         <i class="fas fa-paper-plane"></i>
                         Send Message
                     </button>
@@ -501,36 +620,24 @@
         <footer class="text-center py-12 border-t-2 border-blue-100">
             <div class="mb-6">
                 <div class="inline-flex space-x-6">
-                    <a href="https://www.linkedin.com/in/salomo-imanuel-putra-88b955280" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center transition transform hover:scale-110 shadow-lg hover:shadow-xl">
+                    <a href="https://www.linkedin.com/in/salomo-imanuel-putra" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center transition transform hover:scale-110 shadow-lg hover:shadow-xl">
                         <i class="fab fa-linkedin-in"></i>
                     </a>
                     <a href="https://github.com/SalomoManullang" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-gray-800 hover:bg-gray-900 text-white rounded-full flex items-center justify-center transition transform hover:scale-110 shadow-lg hover:shadow-xl">
                         <i class="fab fa-github"></i>
                     </a>
-                    <a href="https://www.instagram.com/salomo.i.p.m/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white rounded-full flex items-center justify-center transition transform hover:scale-110 shadow-lg hover:shadow-xl">
+                    <a href="https://www.instagram.com/salomo.i.p.m/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-purple-500 hover:bg-purple-600 text-white rounded-full flex items-center justify-center transition transform hover:scale-110 shadow-lg hover:shadow-xl">
                         <i class="fab fa-instagram"></i>
                     </a>
                 </div>
             </div>
-            <p class="text-gray-500 font-medium">© 2025 Salomo Immanuel. Crafted with passion and code.</p>
+            <p class="text-gray-500 font-medium">© 2026 Salomo Immanuel. Crafted with passion and code.</p>
         </footer>
     </div>
 
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="static/motion.js"></script>
     <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
         // Add active state to navigation
         window.addEventListener('scroll', () => {
             const sections = document.querySelectorAll('section[id]');
